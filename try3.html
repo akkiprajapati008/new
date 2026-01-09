@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Romantic Login</title>
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #ffdde1, #ee9ca7, #d4a5f9);
+      --card: #ffffff;
+      --text: #4a2c2a;
+      --muted: #7f8c8d;
+      --border: #f5c6d6;
+      --primary: #e75480;
+      --error: #c0392b;
+      --success: #27ae60;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .card {
+      width: 360px; max-width: 92vw;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 32px; border-radius: 16px;
+      box-shadow: 0 0 25px rgba(231,84,128,0.4);
+      position: relative; z-index: 2;
+      text-align: center;
+    }
+    .logo { font-weight: 700; font-size: 28px; margin-bottom: 24px; color: var(--primary); }
+    .btn {
+      padding: 10px 20px; border: none; border-radius: 10px;
+      background: var(--primary); color: #fff; font-weight: 600; cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-no { background: #636e72; }
+    .msg { margin-top: 12px; font-size: 13px; }
+    .msg.error { color: var(--error); }
+    .footer { margin-top: 16px; font-size: 12px; color: var(--muted); }
+
+    /* Hide all screens initially */
+    #successCard, #loveCard, #yesPage, #noPage { display: none; }
+
+    #yesPage p, #noPage p {
+      font-size: 18px; line-height: 1.6; color: var(--text);
+      background: rgba(255,255,255,0.75); padding: 20px; border-radius: 12px;
+      box-shadow: 0 0 20px rgba(231,84,128,0.25);
+    }
+    h1 { color: var(--primary); }
+
+    /* Falling hearts */
+    .falling {
+      position: fixed; top: -20px; font-size: 22px;
+      animation: fall linear forwards;
+      z-index: 1; pointer-events: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login screen -->
+  <div class="card" id="loginCard">
+    <div class="logo">💖 My Heart 💖</div>
+    <input type="text" value="love" readonly style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);margin-bottom:10px;background:#fde2e4;">
+    <input type="password" id="password" placeholder="Password" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);margin-bottom:10px;">
+    <button class="btn" id="loginBtn">Log in</button>
+    <div class="hint">Hint: i love to control you💕</div>
+    <div class="msg" id="message"></div>
+    <div class="footer">© 2026 • Romantic login UI</div>
+  </div>
+
+  <!-- Success screen -->
+  <div class="card" id="successCard">
+    <div style="font-size:40px;color:var(--success)">✓</div>
+    <h2>Logged in</h2>
+    <p>Welcome, <strong>my love</strong>!</p>
+    <button class="btn" id="continueBtn">Continue</button>
+  </div>
+
+  <!-- Romantic message screen -->
+  <div class="card" id="loveCard">
+    <h1>Do you love me 💕</h1>
+    <p>
+      me janta hu sch btau toh me jada bt krna hi nhi chata hu na is br koi explaintion na kuch or
+      mujhe koi or trika smj nhi aya toh syd yha efforts dekhe tu or jese hr ladi ke bd hum aage
+      bhdte hai is br bhi aage bhde sb tere pr chodta hu bss ye bolunga ki I love you me explain
+      nhi kr skta hu bss mujhe hai bhut jada h
+    </p>
+    <button class="btn" id="yesBtn">Yes</button>
+    <button class="btn btn-no" id="noBtn">No</button>
+  </div>
+
+  <!-- Yes Page -->
+  <div class="card" id="yesPage">
+    <h1>💖 Our Memories 💖</h1>
+    <p>
+      yha me humari kuch memories ki photos jarur dekhta pr hum dono ki batimji ego vgra ki vja se sb delete ho gya ha.<br><br>
+      pr mujhe pta tha ki tu yes pr hi click kregi akhir golu molu baby toh mere sth hi krne hai.<br><br>
+      I love you more jitna sochti h use bhut jada woh bat alg h tujhe sochti hi nhi h ye.
+    </p>
+  </div>
+
+  <!-- No Page -->
+  <div class="card" id="noPage">
+    <h1>💔 bhut buri hai tu 💔</h1>
+    <p>
+      chal koi nahi teri marji mtb ky bolu sbki help hai or me toh tujhe humesa hi khush dekhna chata hu or jb itni bdi chij decide kri hai toh soch kr hi kri hogi <br><br>
+      Its ok.
+    </p>
+  </div>
+
+  <script>
+    const loginBtn = document.getElementById('loginBtn');
+    const pwd = document.getElementById('password');
+    const message = document.getElementById('message');
+    const loginCard = document.getElementById('loginCard');
+    const successCard = document.getElementById('successCard');
+    const continueBtn = document.getElementById('continueBtn');
+    const loveCard = document.getElementById('loveCard');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const yesPage = document.getElementById('yesPage');
+    const noPage = document.getElementById('noPage');
+
+    loginBtn.addEventListener('click', () => {
+      if (pwd.value.trim() === "") {
+        message.textContent = "Please enter your password.";
+        message.className = "msg error";
+      } else if (pwd.value.trim() === "daddy") {
+        loginCard.style.display = "none";
+        successCard.style.display = "block";
+      } else {
+        message.textContent = "Incorrect password. Try again.";
+        message.className = "msg error";
+      }
+    });
+
+    continueBtn.addEventListener('click', () => {
+      successCard.style.display = "none";
+      loveCard.style.display = "block";
+    });
+
+    yesBtn.addEventListener('click', () => {
+      loveCard.style.display = "none";
+      yesPage.style.display = "block";
+    });
+
+    noBtn.addEventListener('click', () => {
+      loveCard.style.display = "none";
+      noPage.style.display = "block";
+    });
+
+    // Falling hearts always active
+    const symbols = ["❤","💖","💕"];
+    const colors = ["#ff4d6d","#ff99ac","#ffd1dc","#fff"];
+    function createFalling() {
+      const el = document.createElement("div");
+      el.className = "falling";
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.animationDuration = (3 + Math.random() * 4) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }
+    setInterval(createFalling, 500);
+  </script>
+</body>
+</html>
